@@ -1,0 +1,141 @@
+@font-face {
+  font-family: M;
+  src: url(fonts/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: F;
+  src: url(fonts/fraunces-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: A;
+  src: url(fonts/anton-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: S;
+  src: url(fonts/space-grotesk-latin-wght-normal.woff2);
+  font-weight: 300 700;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  font: 600 16px M;
+  color: #211d19;
+}
+button,
+a,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+button,
+select,
+input {
+  background: none;
+  border: 1px solid;
+  border-radius: 50px;
+  padding: 12px 23px;
+}
+button:hover,
+a:hover {
+  opacity: 0.75;
+}
+header,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header,
+footer {
+  padding: 26px 5%;
+  font-size: 14px;
+}
+nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+strong {
+  font-size: 26px;
+  letter-spacing: -1.4px;
+}
+small {
+  font: bold 12px monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+p {
+  line-height: 1.65;
+  max-width: 44ch;
+  margin: 22px 0 30px;
+}
+h1 {
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+dialog {
+  width: min(500px, 92vw);
+  border: 0;
+  border-radius: 20px;
+  padding: 32px;
+  color: #231e20;
+  background: #fffaf1;
+}
+dialog::backdrop {
+  background: #12101caa;
+  backdrop-filter: blur(6px);
+}
+dialog button {
+  padding: 9px 15px;
+}
+dialog h2 {
+  margin: 16px 0;
+}
+dialog .row {
+  padding: 15px 0;
+  border-top: 1px solid #0002;
+}
+dialog form {
+  display: flex;
+  justify-content: end;
+}
+dialog input {
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  header,
+  footer {
+    padding: 20px 5%;
+  }
+  strong {
+    font-size: 21px;
+  }
+  nav {
+    gap: 10px;
+  }
+  button {
+    padding: 11px 16px;
+  }
+  .wide {
+    display: none !important;
+  }
+  body {
+    font-size: 14px;
+  }
+}

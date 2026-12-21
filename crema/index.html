@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Good Day • Coffee shop</title
+  ><link rel="stylesheet" href="../base.css" />
+  <style>
+    body {
+      background: #fff5dd;
+      color: #342117;
+    }
+    header {
+      border-bottom: 2px solid;
+    }
+    strong,
+    h1,
+    h2 {
+      font-family: F;
+      font-weight: 900;
+    }
+    strong {
+      font-size: 32px;
+      letter-spacing: -2px;
+    }
+    header button,
+    .buy {
+      background: #342117;
+      color: #fff6df;
+      border: none;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 76vh;
+    }
+    article {
+      padding: 7vw 5vw;
+      align-self: center;
+    }
+    h1 {
+      font-size: 7.5vw;
+      line-height: 0.92;
+      margin-top: 24px;
+    }
+    em {
+      color: #e65028;
+    }
+    aside {
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-left: 2px solid;
+      background:
+        radial-gradient(#fff2 1px, transparent 1px) 0 0/5px 5px,
+        #ffb43e;
+    }
+    .bag {
+      width: min(23vw, 320px);
+      aspect-ratio: 0.695;
+      background:
+        linear-gradient(
+          102deg,
+          #0003,
+          transparent 8%,
+          #fff2 11%,
+          transparent 16%,
+          transparent 77%,
+          #0001 88%,
+          #fff3 93%,
+          #0002
+        ),
+        var(--bag);
+      color: #321e16;
+      transform: rotate(10deg);
+      box-shadow: 25px 35px 32px #74340159;
+      display: grid;
+      text-align: center;
+      align-content: space-between;
+      padding: 5% 2% 4%;
+      position: relative;
+    }
+    .bag:before,
+    .bag:after {
+      content: "";
+      position: absolute;
+      inset: 1% 0 auto;
+      height: 5%;
+      background: repeating-linear-gradient(#0001 0 1px, #fff2 1px 3px);
+      border-bottom: 1px solid #0003;
+    }
+    .bag:after {
+      top: 94%;
+    }
+    .bag b {
+      font: 900 min(4vw, 58px)/0.91 F;
+      letter-spacing: -0.08em;
+    }
+    .bag span {
+      font: 800 1.8vw F;
+    }
+    .sun {
+      font: normal min(9vw, 130px)/1 F;
+      position: relative;
+    }
+    .sun:after {
+      content: "☺";
+      position: absolute;
+      inset: 25% 0;
+      font: normal min(4vw, 56px)/1 Arial;
+    }
+    aside nav {
+      position: absolute;
+      bottom: 4%;
+      right: 5%;
+    }
+    aside button {
+      background: #fff5dd;
+      padding: 10px 15px;
+    }
+    footer {
+      background: #f9784d;
+      border-block: 2px solid;
+      font: 800 2vw F;
+    }
+    @media (max-width: 720px) {
+      main {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      aside {
+        width: 100%;
+        height: 86vw;
+        border: 0;
+        border-bottom: 2px solid;
+      }
+      .bag {
+        width: 45vw;
+        padding-top: 9%;
+        padding-bottom: 7%;
+      }
+      .bag b {
+        font-size: 8vw;
+      }
+      .bag span {
+        font-size: 4vw;
+      }
+      .sun {
+        font-size: 18vw;
+      }
+      .sun:after {
+        font-size: 8vw;
+      }
+      h1 {
+        font-size: 14vw;
+      }
+      footer {
+        font-size: 4vw;
+      }
+      strong {
+        font-size: 23px;
+      }
+      aside nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <strong>Good Day</strong
+      ><small class="wide">Small batch coffee • Melbourne</small
+      ><button id="cart" onclick="basket()"></button>
+    </header>
+    <main>
+      <article>
+        <small id="roast"></small>
+        <h1>Wake up<br /><em>happy.</em></h1>
+        <p id="taste"></p>
+        <button class="buy" onclick="add(current, 1)" id="buy"></button>
+      </article>
+      <aside>
+        <div class="bag">
+          <b>Good<br />Day</b>
+          <div class="sun">✹</div>
+          <span id="blend"></span><small>250g · Beans</small>
+        </div>
+        <nav>
+          <button aria-label="Previous blend" onclick="render(current + 2)">
+            ←</button
+          ><button aria-label="Next blend" onclick="render(current + 1)">
+            →
+          </button>
+        </nav>
+      </aside>
+    </main>
+    <footer>
+      ✳ <span>Freshly roasted</span> ✳ <span>Whole beans</span> ✳
+      <span class="wide">Direct trade</span><span class="wide">✳</span>
+    </footer>
+
+    <dialog id="modal">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <section id="details"></section>
+    </dialog>
+    <script>
+      function show(html) {
+        details.innerHTML = html;
+        modal.showModal();
+      }
+
+      const beans = [
+        [
+          "House Blend",
+          "Milk chocolate, toasted hazelnut and a caramel finish. A smooth start to your morning.",
+          18,
+          "#fb6948",
+          "Medium",
+        ],
+        [
+          "Daybreak",
+          "Bright notes of peach and jasmine with a little citrus sparkle. Made for slow pour-overs.",
+          22,
+          "#bcbae9",
+          "Light",
+        ],
+        [
+          "Night Owl",
+          "Rich dark cocoa and toasted almond. A bold espresso that holds its own with milk.",
+          20,
+          "#97ce9d",
+          "Dark",
+        ],
+      ];
+      let current,
+        bag = JSON.parse(localStorage.goodDay || "[0,0,0]");
+      function render(i) {
+        current = i % 3;
+        const [name, notes, price, color, type] = beans[current];
+        blend.textContent = name;
+        taste.textContent = notes;
+        roast.textContent =
+          "0" + (current + 1) + " / " + name + " • " + type + " roast";
+        buy.textContent = "Add to bag   —   $" + price + " AUD";
+        document.body.style.setProperty("--bag", color);
+        cart.textContent = "Bag (" + bag.reduce((a, b) => a + b) + ")";
+      }
+      function add(i, n) {
+        bag[i] += n;
+        localStorage.goodDay = JSON.stringify(bag);
+        render(current);
+        basket();
+      }
+      function basket() {
+        const total = bag.reduce((s, n, i) => s + n * beans[i][2], 0);
+        show(
+          "<h2>Your bag</h2>" +
+            (total
+              ? bag
+                  .map((n, i) =>
+                    n
+                      ? `<div class="row">${beans[i][0]}<button onclick="add(${i},-1)">−</button>${n}<button onclick="add(${i},1)">+</button></div>`
+                      : "",
+                  )
+                  .join("") +
+                `<p>Total · $${total} AUD</p><button onclick="finish()">Demo checkout →</button>`
+              : "Your bag is empty."),
+        );
+      }
+      function finish() {
+        bag = [0, 0, 0];
+        localStorage.goodDay = JSON.stringify(bag);
+        render(current);
+        show(
+          "<h2>Thanks for trying Good Day!</h2>This demo placed no order and took no payment.",
+        );
+      }
+      render(0);
+    </script>
+  </body>
+</html>

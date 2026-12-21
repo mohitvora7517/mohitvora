@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Phase Shift • Electronic music festival</title
+  ><link rel="stylesheet" href="../base.css" />
+  <style>
+    body {
+      background: #c4fa38;
+      color: #121212;
+      font-family: S;
+    }
+    header {
+      border-bottom: 2px solid;
+    }
+    strong {
+      font-weight: 700;
+      font-size: 29px;
+    }
+    button {
+      border-radius: 0;
+      border: 2px solid;
+      font-weight: bold;
+    }
+    header button,
+    main button {
+      background: #111;
+      color: #c4fa38;
+      border-color: #111;
+    }
+    main {
+      min-height: 76svh;
+      position: relative;
+      overflow: hidden;
+      padding: 4vw 5% 5vw;
+    }
+    h1 {
+      font: 400 15.2vw/0.96 A;
+      letter-spacing: -0.04em;
+      margin: 2.5vw 0;
+      position: relative;
+    }
+    svg {
+      pointer-events: none;
+      position: absolute;
+      width: 65vw;
+      top: 50%;
+      right: -6vw;
+      transform: translateY(-50%);
+    }
+    main button {
+      font-size: 18px;
+      padding: 16px 32px;
+    }
+    footer {
+      background: #111;
+      color: #c4fa38;
+      font: 400 2.3vw A;
+      letter-spacing: 0.02em;
+    }
+    dialog {
+      border-radius: 0;
+    }
+    @media (max-width: 720px) {
+      main {
+        padding: 8vw 5%;
+      }
+      h1 {
+        font-size: 26vw;
+        margin: 6vw 0 68vw;
+      }
+      svg {
+        width: 78vw;
+        top: 65%;
+        right: -7vw;
+      }
+      footer {
+        font-size: 4vw;
+        gap: 6px;
+      }
+      strong {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <strong>◢◢ PHASE SHIFT</strong
+      ><small class="wide">Berlin &nbsp; / &nbsp; Kraftwerk district</small
+      ><button onclick="passes()">Get passes ↗</button>
+    </header>
+    <main>
+      <small>12—13 June 2027 &nbsp; + &nbsp; Berlin, DE</small>
+      <svg
+        viewBox="-350 -350 700 700"
+        fill="none"
+        stroke="#151515"
+        stroke-width="2.3"
+        aria-hidden="true"
+      ></svg>
+      <h1>PHASE<br />SHIFT<span style="color: #7943fb">.</span></h1>
+      <button onclick="lineup(0)">View lineup ↓</button>
+    </main>
+    <footer>
+      NOA VEX ✳ <span>RIFT SYSTEM</span> ✳ <span>ELIO K</span> ✳
+      <span>MONOHAUS</span>
+    </footer>
+
+    <dialog id="modal">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <section id="details"></section>
+    </dialog>
+    <script>
+      function show(html) {
+        details.innerHTML = html;
+        modal.showModal();
+      }
+
+      document.querySelector("svg").innerHTML = Array.from(
+        { length: 108 },
+        (_, i) =>
+          `<ellipse rx="149" ry="67" cx="161" transform="rotate(${(i * 10) / 3}) rotate(${53 * Math.sin((i * Math.PI) / 18)} 161 0)"/>`,
+      ).join("");
+      function lineup(d) {
+        show(
+          `<h2>Stage 01 / Berlin</h2><nav><button onclick="lineup(0)">${d ? "" : "● "}12 June</button><button onclick="lineup(1)">${d ? "● " : ""}13 June</button></nav><p>Local time · CEST</p>` +
+            (d
+              ? ["STELLA B", "MONOHAUS", "RIFT SYSTEM"]
+              : ["VOID CLUB", "ELIO K", "NOA VEX"]
+            )
+              .map(
+                (name, i) =>
+                  `<div class="row">${name}<b>${18 + i * 2}:00</b></div>`,
+              )
+              .join("") +
+            '<button onclick="passes()">Get passes ↗</button>',
+        );
+      }
+      function passes() {
+        show(
+          '<h2>Weekend pass · €89</h2><p>Both nights. All sets. Choose your group size.</p><select aria-label="Group size" onchange="price.textContent=89*this.value"><option>1</option><option>2</option><option>3</option><option>4</option></select> <button onclick="confirmPass()">Preview · €<span id="price">89</span></button>',
+        );
+      }
+      function confirmPass() {
+        show(
+          '<small>Sample only • Invalid for entry</small><h2>PHASE SHIFT / 2027</h2><div class="row">Weekend × ' +
+            price.textContent / 89 +
+            "<b>€" +
+            price.textContent +
+            "</b></div>12—13 June · Berlin",
+        );
+      }
+    </script>
+  </body>
+</html>

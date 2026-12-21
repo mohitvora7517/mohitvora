@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Outpost • Trail guide</title
+  ><link rel="stylesheet" href="../base.css" />
+  <style>
+    body {
+      background: #241e30 center/cover;
+      color: #fff6db;
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+    }
+    header {
+      color: #322032;
+    }
+    strong {
+      font: 850 32px F;
+      letter-spacing: -2px;
+    }
+    main {
+      margin: auto 6%;
+      padding: 7vh 0;
+      color: #291e2e;
+    }
+    h1 {
+      font: 400 clamp(84px, 10vw, 170px)/1 A;
+      text-transform: uppercase;
+      margin: 22px 0;
+      letter-spacing: -0.025em;
+    }
+    main button {
+      background: #282032;
+      color: #fff1ca;
+      border: none;
+      padding: 18px 27px;
+    }
+    footer {
+      padding: 35px 6%;
+      background: linear-gradient(transparent, #1d1928bb);
+    }
+    footer button {
+      font-size: 24px;
+      padding: 12px 18px;
+    }
+    footer b {
+      display: block;
+      font: 600 26px F;
+      margin-top: 7px;
+    }
+    @media (max-width: 720px) {
+      body {
+        background-position: 61% center;
+      }
+      main {
+        padding: 6vh 0 19vh;
+      }
+      h1 {
+        font-size: 17vw;
+      }
+      footer b {
+        font-size: 19px;
+      }
+      footer button {
+        padding: 8px 12px;
+      }
+      strong {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <strong>▲ Outpost</strong
+      ><small class="wide">Independent hiking guides</small
+      ><button onclick="saved()">Saved trails ♡</button>
+    </header>
+    <main>
+      <small id="tag"></small>
+      <h1 id="title"></h1>
+      <button onclick="guide()">Explore trail &nbsp; ↗</button>
+    </main>
+    <footer>
+      <div><small id="count"></small><b id="region"></b></div>
+      <div class="wide"><small>Distance</small><b id="dist"></b></div>
+      <div class="wide"><small>Elevation gain</small><b id="gain"></b></div>
+      <nav>
+        <button aria-label="Previous" onclick="render(index + 2)">←</button
+        ><button aria-label="Next" onclick="render(index + 1)">→</button>
+      </nav>
+    </footer>
+
+    <dialog id="modal">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <section id="details"></section>
+    </dialog>
+    <script>
+      function show(html) {
+        details.innerHTML = html;
+        modal.showModal();
+      }
+
+      const trails = [
+        [
+          "Sunset<br>Ridge",
+          "Oregon",
+          "8.4 km",
+          "420 m",
+          "Moderate",
+          "Follow the creek to the timber bridge, then climb west through fir trees to a broad sunset overlook.",
+        ],
+        [
+          "Glacier<br>Pass",
+          "Alberta",
+          "14 km",
+          "860 m",
+          "Hard",
+          "Climb the moraine above the lake to reach a narrow pass with views of the ice field.",
+        ],
+        [
+          "Violet<br>Lake",
+          "Montana",
+          "5 km",
+          "90 m",
+          "Easy",
+          "A quiet shoreline loop through wildflower meadows and pine groves.",
+        ],
+      ];
+      let index,
+        marks = JSON.parse(localStorage.outpost || "[]");
+      function render(i) {
+        index = i % 3;
+        const [name, r, d, g, t] = trails[index];
+        document.body.style.backgroundImage = "url(" + index + ".webp)";
+        document.getElementById("title").innerHTML = name;
+        region.textContent = r + " · " + t;
+        dist.textContent = d;
+        gain.textContent = g;
+        count.textContent = "Trail 0" + (index + 1) + " / 03";
+        tag.textContent = "✳  " + r + "   —   " + d;
+      }
+      function guide() {
+        const [name, r, d, g, t, info] = trails[index];
+        show(
+          `<h2>${name.replace("<br>", " ")}</h2>${r} · ${d} · +${g} · ${t}<p>${info}</p><p>Fictional route for this design demo.</p><button onclick="toggleMark()">${marks.includes(index) ? "Remove from saved" : "Save trail ♡"}</button>`,
+        );
+      }
+      function toggleMark() {
+        marks = marks.includes(index)
+          ? marks.filter((x) => x !== index)
+          : [...marks, index];
+        localStorage.outpost = JSON.stringify(marks);
+        guide();
+      }
+      function saved() {
+        show(
+          "<h2>Saved trails</h2>" +
+            (marks
+              .map(
+                (i) =>
+                  `<div class="row">${trails[i][0].replace("<br>", " ")}<button onclick="render(${i});guide()">View →</button></div>`,
+              )
+              .join("") || "Open a trail to save it here."),
+        );
+      }
+      render(0);
+    </script>
+  </body>
+</html>

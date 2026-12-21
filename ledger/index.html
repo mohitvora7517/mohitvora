@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Luma • Finance workspace</title
+  ><link rel="stylesheet" href="../base.css" />
+  <style>
+    body {
+      background: #f4f6fb;
+      color: #15223a;
+      display: flex;
+      font-size: 14px;
+    }
+    aside {
+      background: #141e35;
+      color: #abb5ce;
+      width: 225px;
+      min-height: 100vh;
+      padding: 34px 20px;
+    }
+    strong {
+      color: white;
+      padding: 12px;
+    }
+    strong span {
+      color: #b2f3cb;
+    }
+    aside button {
+      display: block;
+      border: none;
+      text-align: left;
+      width: 100%;
+      margin: 8px 0;
+      border-radius: 10px;
+      padding: 15px;
+    }
+    aside small {
+      display: block;
+      margin: 55px 12px 20px;
+    }
+    .active {
+      background: #b2f3cb;
+      color: #142138;
+    }
+    main {
+      flex: 1;
+      padding: 3% 4%;
+      min-width: 0;
+    }
+    h1 {
+      font-size: 32px;
+    }
+    header {
+      padding: 0 0 30px;
+    }
+    header b {
+      border-radius: 50%;
+      background: #d8ddff;
+      padding: 12px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    article {
+      background: white;
+      border-radius: 19px;
+      border: 1px solid #e6eaf1;
+      padding: 24px;
+      min-width: 0;
+    }
+    article h2 {
+      letter-spacing: -0.05em;
+      font-size: clamp(22px, 2.3vw, 40px);
+      margin: 14px 0;
+    }
+    article:first-child {
+      background: #5455db;
+      color: white;
+    }
+    article:nth-child(4) {
+      grid-column: span 2;
+    }
+    article:last-child {
+      grid-column: 1/-1;
+    }
+    h3 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+    select,
+    input,
+    button {
+      font-size: 13px;
+      padding: 9px 14px;
+      border-color: #dfe3ee;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    .ring {
+      margin: 20px auto;
+      width: 145px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .ring b {
+      background: white;
+      border-radius: 50%;
+      padding: 35px 0;
+      width: 104px;
+      text-align: center;
+      font-size: 23px;
+    }
+    .item {
+      border-top: 1px solid #edf0f6;
+      padding: 13px 0;
+    }
+    .item span {
+      flex: 1;
+    }
+    i {
+      background: #eff0ff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: #5353bd;
+      font-style: normal;
+    }
+    article .row {
+      gap: 9px;
+    }
+    small {
+      letter-spacing: 1px;
+    }
+    input {
+      width: 42%;
+    }
+    @media (max-width: 900px) {
+      body {
+        display: block;
+      }
+      aside {
+        width: 100%;
+        min-height: auto;
+        display: flex;
+        padding: 12px;
+        align-items: center;
+      }
+      aside button {
+        width: auto;
+        margin: 0;
+        padding: 10px;
+      }
+      aside small {
+        display: none;
+      }
+      strong {
+        margin-right: auto;
+      }
+      main {
+        padding-top: 24px;
+      }
+      section {
+        gap: 10px;
+      }
+      article {
+        padding: 16px;
+      }
+    }
+    @media (max-width: 620px) {
+      section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      article:first-child,
+      article:nth-child(5) {
+        grid-column: span 2;
+      }
+      aside button {
+        font-size: 12px;
+        padding: 8px;
+      }
+      strong {
+        font-size: 18px;
+        padding: 4px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+      article h2 {
+        font-size: 24px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      article {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <body>
+    <aside>
+      <strong><span>◈</span> Luma</strong><small>Workspace</small
+      ><button class="active" onclick="render(0)">⊞ &nbsp; Overview</button
+      ><button onclick="render(1)">⇄ &nbsp; Activity</button>
+    </aside>
+    <main>
+      <header>
+        <h1 id="heading">Overview</h1>
+        <nav>
+          <select aria-label="Month" id="month" onchange="render(view)">
+            <option>June 2026</option>
+            <option>May 2026</option></select
+          ><b>MV</b>
+        </nav>
+      </header>
+      <section id="panels"></section>
+    </main>
+
+    <dialog id="modal">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <section id="details"></section>
+    </dialog>
+    <script>
+      function show(html) {
+        details.innerHTML = html;
+        modal.showModal();
+      }
+
+      let view;
+      const money = (n) =>
+        n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      const colors = ["#5858df", "#66dcb1", "#ffba71"];
+      function render(v) {
+        view = v;
+        const m = month.selectedIndex;
+        const rows = [
+          ["Studio North", m ? 7500 : 8400, "Income"],
+          ["Figma", -80, "Software"],
+          ["Atlas Co.", 4200, "Income"],
+          ["Cowork studio", -1800, "Rent"],
+          ["Rail Europe", m ? -525 : -720, "Travel"],
+          ["Cloud hosting", -450, "Software"],
+        ];
+        const income = rows.reduce((s, r) => s + Math.max(0, r[1]), 0);
+        const amounts = ["Rent", "Travel", "Software"].map(
+          (c) => -rows.reduce((s, r) => s + (r[2] === c ? r[1] : 0), 0),
+        );
+        const spend = amounts.reduce((a, b) => a + b);
+        const start = m ? 9840 : 18685;
+        heading.textContent = v ? "Activity" : "Overview";
+        document
+          .querySelectorAll("aside button")
+          .forEach((b, i) => b.classList.toggle("active", i === v));
+        const points = rows
+          .slice()
+          .reverse()
+          .reduce((a, r) => [...a, a.at(-1) + r[1]], [start]);
+        const line = points
+          .map((x, i) => i * 80 + "," + (198 - (x - start + 3000) / 85))
+          .join(" ");
+        const share = amounts.map((a) => Math.round((a / spend) * 100));
+        panels.innerHTML =
+          (v
+            ? ""
+            : [
+                [
+                  "Total balance",
+                  start + income - spend,
+                  "◈   Business account",
+                ],
+                ["↙  Income", income, "2 payments received"],
+                ["↗  Expenses", spend, "4 payments sent"],
+              ]
+                .map(
+                  ([s, n, t]) =>
+                    `<article>${s}<h2>${money(n)}</h2><small>${t}</small></article>`,
+                )
+                .join("") +
+              `<article><div class="row"><h3>Balance history</h3><small>USD</small></div>
+ <svg viewBox="0 0 500 230" aria-label="Balance after each transaction"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#6565ff" stop-opacity=".32"/><stop offset="1" stop-color="#6565ff" stop-opacity="0"/></linearGradient></defs>
+ <g transform="translate(10 0)">${[40, 90, 140, 190].map((y) => `<path d="M0 ${y}h480" stroke="#dde2ed" stroke-dasharray="5"/>`).join("")}
+ <polygon points="0,200 ${line} 480,200" fill="url(#fade)"/><polyline points="${line}" stroke="#5455db" stroke-width="4" fill="none"/>
+ ${line
+   .split(" ")
+   .map(
+     (p, i) =>
+       `<circle cx="${i * 80}" cy="${p.split(",")[1]}" r="5" fill="#5455db" stroke="white" stroke-width="2"><title>${money(points[i])}</title></circle><text x="${i * 80}" y="220" text-anchor="middle" fill="#747d90">${i ? i * 4 : 1}</text>`,
+   )
+   .join("")}</g></svg></article>
+ <article><h3>Spending</h3><div class="ring" style="background:conic-gradient(#5858df ${share[0]}%,#66dcb1 0 ${100 - share[2]}%,#ffba71 0)"><b>${share[0]}%</b></div>${["Rent", "Travel", "Software"].map((c, i) => `<div class="row"><span><span style="color:${colors[i]}">●</span> ${c}</span>${money(amounts[i])}</div>`).join("")}</article>`) +
+          `<article><div class="row" style="margin-bottom:18px"><h3>${v ? "All" : "Recent"} transactions</h3>${v ? '<input placeholder="Search" aria-label="Search transactions" oninput="filterRows(this.value)">' : '<button onclick="render(1)">View all →</button>'}</div>${rows
+            .slice(0, v ? 6 : 3)
+            .map(
+              ([name, n, c], i) =>
+                `<div class="row item"><i>${name[0]}</i><span>${name}</span><span class="wide">${c}</span><span>${month.value.slice(0, 3)} ${24 - i * 4}</span><b style="color:${n > 0 ? "#10845e" : "inherit"}">${money(n)}</b></div>`,
+            )
+            .join("")}</article>`;
+      }
+      function filterRows(q) {
+        document
+          .querySelectorAll(".item")
+          .forEach(
+            (el) =>
+              (el.style.display = el.textContent
+                .toLowerCase()
+                .includes(q.toLowerCase())
+                ? "flex"
+                : "none"),
+          );
+      }
+      render(0);
+    </script>
+  </body>
+</html>
